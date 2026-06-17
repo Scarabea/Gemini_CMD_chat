@@ -105,6 +105,14 @@ while True:
         total_chars = sum(len(part.text) for message in history for part in message.parts)
         estimated_tokens = total_chars // 4
         percentage = (estimated_tokens / 1000000) * 100
+        try:
+            history = chat.get_history()
+            token_response = client.models.count_tokens(model="gemini-3.1-flash-lite", contents=history)
+            total_tokens = token_response.total_tokens
+            percentage = (total_tokens / 1000000) * 100
+            print(f"\n[Muisti: {percentage:.3f}% | {total_tokens} / 1000000 tokenia]")
+        except Exception as e:
+            print(f"\n[Token-laskenta epäonnistui: {e}]")
         
         print(f"\n[Muisti: {percentage:.3f}% | {estimated_tokens} / 1000000 tokenia]")
         
